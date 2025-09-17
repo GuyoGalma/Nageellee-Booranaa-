@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Negele Borana - Programs</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter for body, Oswald for headings -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+            scroll-behavior: smooth;
+        }
+        
+        /* Modern Color Scheme */
+        /* Light Mode */
+        .light body {
+            background-color: #f8f9fa; /* Very light gray */
+            color: #343a40; /* Dark gray for text */
+        }
+        .light .bg-primary-main { background-color: #0F4C81; } /* Deep Blue */
+        .light .text-primary-main { color: #0F4C81; }
+        .light .border-primary-main { border-color: #0F4C81; }
+        .light .bg-secondary-accent { background-color: #38A169; } /* Emerald Green */
+        .light .text-secondary-accent { color: #38A169; }
+        .light .bg-tertiary-pop { background-color: #FFD700; } /* Gold for pop */
+        .light .text-tertiary-pop { color: #FFD700; }
+        .light .bg-neutral-light { background-color: #ffffff; }
+        .light .border-neutral-light { border-color: #e9ecef; } /* Lighter border */
+        .light .content-text { color: #212529; } /* Darker text for content sections */
+        .light .nav-link-bold { font-weight: 600; } /* Semi-bold for light mode nav links */
+
+
+        /* Dark Mode */
+        .dark body {
+            background-color: #1a202c; /* Dark slate background */
+            color: #e2e8f0; /* Light gray for text */
+        }
+        .dark .bg-primary-main { background-color: #3b82f6; } /* Brighter Blue */
+        .dark .text-primary-main { color: #3b82f6; }
+        .dark .border-primary-main { border-color: #3b82f6; }
+        .dark .bg-secondary-accent { background-color: #48bb78; } /* Lighter Emerald Green */
+        .dark .text-secondary-accent { color: #48bb78; }
+        .dark .bg-tertiary-pop { background-color: #FFEA00; } /* Slightly brighter Gold for pop */
+        .dark .text-tertiary-pop { color: #FFEA00; }
+        .dark .bg-neutral-light { background-color: #2d3748; } /* Darker background for cards/modals */
+        .dark .border-neutral-light { border-color: #4a5568; } /* Darker border */
+        .dark .content-text { color: #e2e8f0; } /* Light gray for content sections in dark mode */
+        .dark .nav-link-bold { font-weight: 400; } /* Normal weight for dark mode nav links */
+
+
+        /* Header with overlay effect */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+        }
+        .dark header {
+            background-color: rgba(26, 32, 44, 0.9); /* Use dark mode background for header */
+        }
+
+        /* Dropdown menu styles */
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            top: 100%; /* Position below the parent link */
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 0;
+            border: 1px solid #e9ecef;
+        }
+        .dark .dropdown-menu {
+            background-color: #2d3748;
+            border-color: #4a5568;
+        }
+        .dropdown-menu a {
+            color: #343a40;
+            padding: 0.75rem 1rem;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            transition: background-color 0.2s;
+        }
+        .dark .dropdown-menu a {
+            color: #e2e8f0;
+        }
+        .dropdown-menu a:hover {
+            background-color: #f1f1f1;
+        }
+        .dark .dropdown-menu a:hover {
+            background-color: #4a5568;
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block; /* Show on hover for desktop */
+        }
+        /* Active class for mobile dropdowns */
+        .dropdown.active .dropdown-menu {
+            display: block;
+        }
+
+        /* Mobile menu specific dropdown styles */
+        #mobile-menu .dropdown-menu {
+            position: static; /* Override absolute positioning for mobile menu */
+            box-shadow: none;
+            border: none;
+            background-color: transparent;
+            width: 100%;
+            padding-left: 1rem; /* Indent sub-items */
+            margin-top: 0.5rem;
+        }
+        #mobile-menu .dropdown-menu a {
+            padding: 0.5rem 1rem;
+            font-size: 1.5rem; /* Larger font for mobile menu items */
+            color: #0F4C81; /* Ensure primary color for mobile sub-items */
+        }
+        .dark #mobile-menu .dropdown-menu a {
+            color: #3b82f6;
+        }
+
+        /* Main content padding to account for fixed header */
+        main {
+            padding-top: 80px; /* Adjust based on header height */
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 768px) {
+            /* Mobile navigation adjustments */
+            .md\:flex {
+                display: none; /* Hide desktop nav */
+            }
+            #mobile-menu {
+                display: flex; /* Show mobile menu */
+            }
+            /* Hide desktop dropdowns on mobile */
+            .dropdown-menu {
+                display: none !important; 
+            }
+            /* Show mobile dropdowns */
+            #mobile-menu .dropdown.active .dropdown-menu {
+                display: block !important;
+            }
+        }
+
+        /* Programs/Projects Page Specific Styles */
+        .card-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(1, 1fr); /* 1 column on mobile */
+        }
+
+        @media (min-width: 640px) { /* Small screens (tablet) */
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet */
+            }
+        }
+
+        @media (min-width: 1024px) { /* Large screens (desktop) */
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr); /* 3 columns on desktop */
+            }
+        }
+
+        .program-card, .project-card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .dark .program-card, .dark .project-card {
+            background-color: #2d3748;
+        }
+        .program-card:hover, .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px; /* Fixed height for consistency */
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1; /* Allows content to expand */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Pushes button to bottom */
+        }
+
+        .card-title {
+            font-size: 1.25rem; /* lg:text-xl */
+            font-weight: 700; /* bold */
+            color: #0F4C81; /* Primary blue for title */
+            margin-bottom: 0.5rem;
+        }
+        .dark .card-title {
+            color: #3b82f6; /* Brighter blue for dark mode */
+        }
+
+        .card-description {
+            font-size: 0.9rem; /* text-sm */
+            color: #4a5568; /* Darker gray for description */
+            margin-bottom: 1rem;
+            flex-grow: 1; /* Allows description to take available space */
+        }
+        .dark .card-description {
+            color: #cbd5e0; /* Lighter gray for dark mode */
+        }
+
+        .card-button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: #0F4C81;
+            color: white;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.2s;
+            align-self: flex-start; /* Align button to start of flex container */
+        }
+        .dark .card-button {
+            background-color: #3b82f6;
+        }
+        .card-button:hover {
+            background-color: #0a3a60; /* Darker blue on hover */
+            transform: translateY(-2px);
+        }
+        .dark .card-button:hover {
+            background-color: #2a62c6; /* Darker brighter blue on hover */
+        }
+    </style>
+</head>
+<body class="bg-f8f9fa text-gray-800 dark:bg-gray-900 dark:text-gray-100">
+
+    <!-- Header -->
+    <header class="py-4 px-6 md:px-12 flex items-center justify-between shadow-sm">
+        <div class="flex items-center space-x-4">
+            <div class="text-xl font-bold">Negele Borana</div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex space-x-8">
+            <a href="index.html" class="text-gray-700 hover:text-primary-main dark:text-gray-300 dark:hover:text-primary-main transition-colors duration-200 nav-link-bold">
+                HOME
+            </a>
+            <div class="dropdown">
+                <a href="#" class="text-gray-700 hover:text-primary-main dark:text-gray-300 dark:hover:text-primary-main transition-colors duration-200 dropdown-toggle nav-link-bold">
+                    ABOUT <i class="fas fa-chevron-down text-xs ml-1"></i>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="history.html">History</a>
+                    <a href="people.html">People</a>
+                    <a href="geography.html">Geography</a>
+                    <a href="city-administration.html">City Administration</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#" class="text-gray-700 hover:text-primary-main dark:text-gray-300 dark:hover:text-primary-main transition-colors duration-200 dropdown-toggle nav-link-bold">
+                    GOVERNMENT <i class="fas fa-chevron-down text-xs ml-1"></i>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="mayor-details.html">Mayor</a>
+                    <a href="cabinets.html">Cabinets</a>
+                    <a href="structure.html">Structure</a>
+                    <a href="offices.html">Offices</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#" class="text-gray-700 hover:text-primary-main dark:text-gray-300 dark:hover:text-primary-main transition-colors duration-200 dropdown-toggle nav-link-bold">
+                    PROGRAM & PROJECT <i class="fas fa-chevron-down text-xs ml-1"></i>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="programs.html">Programs</a>
+                    <a href="projects.html">Projects</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+            <!-- Language Dropdown - Currently a placeholder, actual translation requires more advanced implementation -->
+            <div class="relative">
+                <select class="bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md py-1 px-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-main dark:text-gray-300">
+                    <option>English</option>
+                    <option>Afan Oromo</option>
+                    <option>Amharic</option>
+                </select>
+            </div>
+            <button id="night-mode-toggle" class="text-gray-700 dark:text-gray-300">
+                <i class="fas fa-moon"></i>
+            </button>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 dark:text-gray-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-neutral-light dark:bg-gray-900 z-40 hidden flex flex-col items-center justify-center">
+        <button id="close-mobile-menu" class="absolute top-6 right-6 text-2xl">
+            <i class="fas fa-times"></i>
+        </button>
+        <nav class="flex flex-col items-center space-y-8 w-full">
+            <a href="index.html" class="text-2xl text-primary-main dark:text-primary-main">
+                HOME
+            </a>
+            <div class="dropdown w-full text-center">
+                <a href="#" class="text-2xl text-primary-main dark:text-primary-main dropdown-toggle">
+                    ABOUT <i class="fas fa-chevron-down text-base ml-2"></i>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="history.html">History</a>
+                    <a href="people.html">People</a>
+                    <a href="geography.html">Geography</a>
+                    <a href="city-administration.html">City Administration</a>
+                </div>
+            </div>
+            <div class="dropdown w-full text-center">
+                <a href="#" class="text-2xl text-primary-main dark:text-primary-main dropdown-toggle">
+                    GOVERNMENT <i class="fas fa-chevron-down text-base ml-2"></i>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="mayor-details.html">Mayor</a>
+                    <a href="cabinets.html">Cabinets</a>
+                    <a href="structure.html">Structure</a>
+                    <a href="offices.html">Offices</a>
+                </div>
+            </div>
+            <div class="dropdown w-full text-center">
+                <a href="#" class="text-2xl text-primary-main dark:text-primary-main dropdown-toggle">
+                    PROGRAM & PROJECT <i class="fas fa-chevron-down text-base ml-2"></i>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="programs.html">Programs</a>
+                    <a href="projects.html">Projects</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <main class="container mx-auto px-6 py-20">
+        <h1 class="text-4xl font-bold text-center mb-12 text-primary-main dark:text-primary-main">City Programs</h1>
+
+        <section id="programs-display" class="card-grid">
+            <!-- Program cards will be dynamically inserted here -->
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-light dark:bg-gray-800 py-12 px-6 mt-20">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <div class="text-xl font-bold">Negele Borana</div>
+                    </div>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-primary-main dark:hover:text-primary-main">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-primary-main dark:hover:text-primary-main">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-primary-main dark:hover:text-primary-main">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-8">
+                <p class="text-center text-sm text-gray-600 dark:text-gray-400">
+                    © 2023 Negele Borana City Administration. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Night Mode Toggle
+            const nightModeToggle = document.getElementById('night-mode-toggle');
+            const htmlElement = document.documentElement;
+
+            nightModeToggle.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                const isDarkMode = htmlElement.classList.contains('dark');
+                nightModeToggle.innerHTML = isDarkMode 
+                    ? '<i class="fas fa-sun"></i>' 
+                    : '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+            });
+
+            // Set initial theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlElement.classList.add('dark');
+                nightModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'dark');
+            }
+
+            // Mobile Menu
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const closeMobileMenu = document.getElementById('close-mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+
+            closeMobileMenu.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                document.body.style.overflow = '';
+            });
+
+            // Dropdown functionality for both desktop and mobile
+            const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function(event) {
+                    // Only prevent default and toggle for non-mobile (hover) or if it's a mobile toggle
+                    if (window.innerWidth >= 768 || this.closest('#mobile-menu')) {
+                        event.preventDefault(); // Prevent default link behavior
+                        event.stopPropagation(); // Stop event from bubbling to window
+                        const parentDropdown = this.closest('.dropdown');
+                        
+                        // Close other open dropdowns
+                        document.querySelectorAll('.dropdown.active').forEach(openDropdown => {
+                            if (openDropdown !== parentDropdown) {
+                                openDropdown.classList.remove('active');
+                            }
+                        });
+
+                        // Toggle current dropdown
+                        parentDropdown.classList.toggle('active');
+                    }
+                });
+            });
+
+            // Close dropdowns when clicking outside
+            window.addEventListener('click', function(event) {
+                document.querySelectorAll('.dropdown.active').forEach(openDropdown => {
+                    // Ensure we only close if the click is truly outside the dropdown
+                    if (!openDropdown.contains(event.target)) {
+                        openDropdown.classList.remove('active');
+                    }
+                });
+            });
+
+            // Programs Data
+            const programs = [
+                { 
+                    title: "Green City Initiative", 
+                    description: "A comprehensive program aimed at increasing urban green spaces, promoting sustainable waste management, and reducing the city's carbon footprint.", 
+                    image: "https://placehold.co/400x200/38A169/FFFFFF?text=Green+City",
+                    link: "#"
+                },
+                { 
+                    title: "Digital Transformation Program", 
+                    description: "Implementing e-governance solutions, enhancing public Wi-Fi access, and providing digital literacy training to citizens for a smarter Negele Borana.", 
+                    image: "https://placehold.co/400x200/0F4C81/FFFFFF?text=Digital+City",
+                    link: "#"
+                },
+                { 
+                    title: "Youth Empowerment Program", 
+                    description: "Fostering entrepreneurship, providing vocational skill development, and creating mentorship opportunities for the city's youth to build a strong future.", 
+                    image: "https://placehold.co/400x200/FFD700/0F4C81?text=Youth+Empowerment",
+                    link: "#"
+                },
+                { 
+                    title: "Cultural Heritage Preservation", 
+                    description: "Dedicated to restoring historical sites, promoting traditional arts, and organizing cultural festivals to celebrate Negele Borana's rich heritage.", 
+                    image: "https://placehold.co/400x200/8B4513/FFFFFF?text=Heritage",
+                    link: "#"
+                },
+                { 
+                    title: "Public Health Awareness Campaign", 
+                    description: "Initiatives to educate the community on preventative health measures, promote hygiene, and provide accessible health screenings for all residents.", 
+                    image: "https://placehold.co/400x200/B0E0E6/0F4C81?text=Health+Awareness",
+                    link: "#"
+                }
+            ];
+
+            const programsDisplay = document.getElementById('programs-display');
+
+            function renderPrograms() {
+                programsDisplay.innerHTML = ''; // Clear current cards
+                programs.forEach(program => {
+                    const card = document.createElement('div');
+                    card.className = `program-card`;
+                    card.innerHTML = `
+                        <img src="${program.image}" alt="${program.title}" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">${program.title}</h3>
+                            <p class="card-description content-text">${program.description}</p>
+                            <a href="${program.link}" class="card-button">Learn More</a>
+                        </div>
+                    `;
+                    programsDisplay.appendChild(card);
+                });
+            }
+
+            // Initial render on page load
+            renderPrograms();
+        });
+    </script>
+</body>
+</html>
